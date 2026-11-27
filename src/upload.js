@@ -1,7 +1,7 @@
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "/dark-mode.css";
+
 import { auth, db } from "./firebaseConfig.js";
 
 import { onAuthStateChanged } from "firebase/auth";

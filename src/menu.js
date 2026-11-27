@@ -1,7 +1,7 @@
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "/dark-mode.css";
+
 import { logoutUser } from "/src/authentication.js";
 
 // Get the logout button

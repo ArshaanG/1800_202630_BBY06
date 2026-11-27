@@ -1,6 +1,6 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
-import "/dark-mode.css";
+import "/src/styles/dark-mode.css";
 import { onAuthReady } from "/src/authentication.js";
 //--------------------------------------------------------------
 // If you have custom global styles, import them as well:

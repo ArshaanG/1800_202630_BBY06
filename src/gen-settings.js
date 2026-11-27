@@ -1,7 +1,7 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "/dark-mode.css";
+
 import { db, auth } from "./firebaseConfig.js";
 import { doc, updateDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 

@@ -1,8 +1,10 @@
-# Elmo Hikes
+# Quiz Race
 
 ## Overview
 
-Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later.
+Quiz race is a full-stack JavaScript web application that turns uploaded PDFs into AI generated quizzes and allows users to compete in real-time multiplayer races. The app allows you to create a room lobby, generate a quiz or use a previously generated one, and launch a quiz with up to 8 friends. Users can compete with players locally in their quizzes or compete on a global leaderboard.
+
+<!-- Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later. -->
 
 Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
 
@@ -61,14 +63,10 @@ elmo-hikes/
 ---
 
 ## Contributors
-- Phone Thant Tayza - BCIT CST Student with a passion for music production, videography and playing mucsical instruments
-- Tejjvir Singh- BCIT CST Student, with a passion for technology. 
 - **Ranvir Kahlon** - BCIT CST Student with a passion for computing and problem solving.
-- **Your Name** - BCIT CST Student with a passion for outdoor adventures and user-friendly applications. Fun fact: Loves solving Rubik's Cubes in under a minute.
-- **Teammate Name** - BCIT CST Student, Frontend enthusiast with a knack for creative design. Fun fact: Has a collection of over 50 houseplants.
 - **Arshaan** - BCIT CST Student with a passion for programming, story building and woodworking. Fun fact: I am currently building a world along with a few other writers, which is intended to be the background for a game in the future
 - **Tejjvir Singh** - BCIT CST Student with a passion for programming and learning more about technology. Fun fact: Loves playing badminton and listening to music.
-- **Phone** - BCIT CST Student with a passion for music production. Fun fact: Primarly loves programming applications.
+
 
 ---
 

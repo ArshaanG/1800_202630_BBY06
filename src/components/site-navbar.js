@@ -17,7 +17,7 @@ class SiteNavbar extends HTMLElement {
                 <div class="container-fluid">
 
                     <a class="navbar-brand" href="/">
-                        <img src="/Public/images/quizrace.jpeg"
+                        <img src="/images/quizrace.jpeg"
                              alt="Quiz-Race Logo"
                              height="36">
                         Quiz-Race

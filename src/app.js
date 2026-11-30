@@ -6,7 +6,7 @@ import { onAuthReady } from "/src/authentication.js";
 // If you have custom global styles, import them as well:
 //--------------------------------------------------------------
 import "/src/styles/style.css";
-
+import "/src/components/site-navbar.js";
 //--------------------------------------------------------------
 // Custom global JS code (shared with all pages)can go here.
 //--------------------------------------------------------------

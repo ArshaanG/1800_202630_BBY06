@@ -17,7 +17,7 @@ import {
     orderBy,
     serverTimestamp
 } from "firebase/firestore";
-
+import { apiUrl } from "./api.js";
 
 // HTML elements
 const pdfInput = document.getElementById("pdfInput");
@@ -148,11 +148,15 @@ async function uploadPDF(file) {
     const formData = new FormData();
     formData.append("pdf", file);
 
-    const response = await fetch("/api/uploads", {
+    const response = await fetch(apiUrl("/api/uploads"), {
         method: "POST",
         body: formData
     });
+    const contentType = response.headers.get("content-type") ?? "";
 
+    if (!contentType.includes("application/json")) {
+        throw new Error(`The upload server returned an unexpected response (HTTP ${response.status}).`);
+    }
     const result = await response.json();
 
     if (!response.ok) {

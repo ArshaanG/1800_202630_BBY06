@@ -4,6 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 import { db, auth } from "./firebaseConfig.js";
 import { doc, updateDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { apiUrl } from "./api.js";
 
 const params = new URLSearchParams(window.location.search);
 const roomCode = params.get("roomCode");
@@ -86,7 +87,7 @@ generateButton.addEventListener("click", async () => {
     pdfStatus.textContent = "Generating test quiz...";
 
     try {
-        const response = await fetch("/api/generate-quiz", {
+        const response = await fetch(apiUrl("/api/generate-quiz"), {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

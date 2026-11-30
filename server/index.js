@@ -5,12 +5,15 @@ import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { access, readFile } from "node:fs/promises";
-
+import cors from "cors";
 dotenv.config({
     path: new URL("../.env", import.meta.url)
 });
 
 const apiKey = process.env.DEEPSEEK_API_KEY;
+app.use("/api", cors({
+    origin: "https://quiz-race-1fa2e.web.app/"
+}));
 const app = express();
 const PORT = 3000;
 

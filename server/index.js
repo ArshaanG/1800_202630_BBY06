@@ -11,10 +11,11 @@ dotenv.config({
 });
 
 const apiKey = process.env.DEEPSEEK_API_KEY;
+
+const app = express();
 app.use("/api", cors({
     origin: "https://quiz-race-1fa2e.web.app"
 }));
-const app = express();
 const PORT = 3000;
 
 app.use(express.json());

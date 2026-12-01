@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Room Page</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script type="module" src="/src/components/site-navbar.js"></script> 
+    <script type="module" src="/src/components/site-navbar.js"></script>
     <script type="module" src="/src/components/site-footer.js"></script>
+    <script>
+        //Necessary to avoid dark mode flash
+        if (localStorage.getItem("darkMode") === "true") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
 </head>
+
 <body>
     <site-navbar></site-navbar>
     <div id="home-screen" class="container py-5 text-center">
@@ -20,7 +28,8 @@
             <h1 id="lobby-title">Lobby</h1>
             <div id="room-code"></div>
             <button id="copy-code-button" class="btn btn-outline-primary m-2">Copy Code</button>
-            <a href="/gen-settings.html"><button id="gen-quiz-button" class="btn btn-primary m-2" >Generate Quiz</button></a>
+            <a href="/gen-settings.html"><button id="gen-quiz-button" class="btn btn-primary m-2">Generate
+                    Quiz</button></a>
             <button id="start-quiz-button" class="btn btn-success m-2">Start Quiz</button>
 
             <div id="player-list-container">
@@ -38,7 +47,8 @@
         <div class="container-fluid py-5 my-5 text-center">
             <h1 id="join-room-title">Join a Room</h1>
             <p>Enter a 6-character room code to join</p>
-            <p id="room-code-instructions" style="font-size: 18px;">Your code must contain only <u>uppercase letters</u> and <u>numbers.</u></p>
+            <p id="room-code-instructions" style="font-size: 18px;">Your code must contain only <u>uppercase letters</u>
+                and <u>numbers.</u></p>
             <input type="text" id="room-code-input" class="form-control mb-3" maxlength="6">
             <button id="join-room-submit" class="btn btn-primary">Submit</button>
             <button id="join-back-button" class="btn btn-link">Back</button>
@@ -49,5 +59,6 @@
 
     <script type="module" src="/src/app.js"></script>
     <script type="module" src="/src/rooms.js"></script>
-    </body>
+</body>
+
 </html>

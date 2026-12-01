@@ -10,8 +10,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Web Components for shared navbar and footer layout -->
-     <script type="module" src="/src/components/site-navbar.js"></script> 
+    <script type="module" src="/src/components/site-navbar.js"></script>
     <script type="module" src="/src/components/site-footer.js"></script>
+    <script>
+        //Necessary to avoid dark mode flash
+        if (localStorage.getItem("darkMode") === "true") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
 </head>
 
 <body>
@@ -21,12 +27,12 @@
 
     <!-- our own navbar goes here -->
     <!-- <site-navbar></site-navbar> -->
-    
+
     <!-- Main content goes here -->
 
     <!-- our own footer goes here -->
     <!-- <site-footer></site-footer> -->
-    
+
     <!---------------------------------------------->
     <!-- Your own JavaScript scripts go here      -->
     <!---------------------------------------------->

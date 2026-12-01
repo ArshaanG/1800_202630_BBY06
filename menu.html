@@ -1,100 +1,108 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <title>My BCIT Project</title>
-    <meta name="comp1800 template" content="My 1800 App" />
 
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <title>My BCIT Project</title>
+  <meta name="comp1800 template" content="My 1800 App" />
 
-    <!-- Web Components for shared navbar and footer layout -->
-    <script type="module" src="/src/components/site-navbar.js"></script>
-    <script type="module" src="/src/components/site-footer.js"></script>
-    <link rel="stylesheet" href="/src/styles/menu.css" />
-  </head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <body>
-    <!------------------------------>
-    <!-- Your HTML Layout go here -->
-    <!------------------------------>
+  <!-- Web Components for shared navbar and footer layout -->
+  <script type="module" src="/src/components/site-navbar.js"></script>
+  <script type="module" src="/src/components/site-footer.js"></script>
+  <link rel="stylesheet" href="/src/styles/menu.css" />
+  <script>
+    //Necessary to avoid dark mode flash
+    if (localStorage.getItem("darkMode") === "true") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+</head>
 
-    <!-- our own navbar goes here -->
-    <site-navbar></site-navbar>
+<body>
+  <!------------------------------>
+  <!-- Your HTML Layout go here -->
+  <!------------------------------>
 
-    <!-- Main content goes here -->
-    <!-- Main Menu -->
-    <main class="menu-container">
-      <div class="menu-header">
-        <h2>Menu</h2>
-        <p>Manage your Quiz-Race experience</p>
-      </div>
+  <!-- our own navbar goes here -->
+  <site-navbar></site-navbar>
 
-      <div class="menu-card">
-        <!-- Settings -->
-        <a href="settings.html" class="menu-option">
-          <div class="menu-icon">
-            <i class="bi bi-gear-fill"></i>
-          </div>
+  <!-- Main content goes here -->
+  <!-- Main Menu -->
+  <main class="menu-container">
+    <div class="menu-header">
+      <h2>Menu</h2>
+      <p>Manage your Quiz-Race experience</p>
+    </div>
 
-          <div class="menu-text">
-            <h5>App Settings</h5>
-            <p>Customize your app experience</p>
-          </div>
+    <div class="menu-card">
+      <!-- Settings -->
+      <a href="settings.html" class="menu-option">
+        <div class="menu-icon">
+          <i class="bi bi-gear-fill"></i>
+        </div>
 
-          <i class="bi bi-chevron-right arrow-icon"></i>
-        </a>
+        <div class="menu-text">
+          <h5>App Settings</h5>
+          <p>Customize your app experience</p>
+        </div>
 
-        <!-- Help -->
-        <a href="help.html" class="menu-option">
-          <div class="menu-icon">
-            <i class="bi bi-question-circle-fill"></i>
-          </div>
+        <i class="bi bi-chevron-right arrow-icon"></i>
+      </a>
 
-          <div class="menu-text">
-            <h5>Help</h5>
-            <p>Get help using Quiz-Race</p>
-          </div>
+      <!-- Help -->
+      <a href="help.html" class="menu-option">
+        <div class="menu-icon">
+          <i class="bi bi-question-circle-fill"></i>
+        </div>
 
-          <i class="bi bi-chevron-right arrow-icon"></i>
-        </a>
+        <div class="menu-text">
+          <h5>Help</h5>
+          <p>Get help using Quiz-Race</p>
+        </div>
 
-        <!-- About Us -->
-        <a href="about.html" class="menu-option">
-          <div class="menu-icon">
-            <i class="bi bi-info-square-fill"></i>
-          </div>
+        <i class="bi bi-chevron-right arrow-icon"></i>
+      </a>
 
-          <div class="menu-text">
-            <h5>About Us</h5>
-            <p>Learn more about Quiz-Race</p>
-          </div>
+      <!-- About Us -->
+      <a href="about.html" class="menu-option">
+        <div class="menu-icon">
+          <i class="bi bi-info-square-fill"></i>
+        </div>
 
-          <i class="bi bi-chevron-right arrow-icon"></i>
-        </a>
+        <div class="menu-text">
+          <h5>About Us</h5>
+          <p>Learn more about Quiz-Race</p>
+        </div>
 
-        <!-- Logout -->
-        <button id="logoutBtn" class="menu-option logout-option">
-          <div class="menu-icon">
-            <i class="bi bi-box-arrow-right"></i>
-          </div>
+        <i class="bi bi-chevron-right arrow-icon"></i>
+      </a>
 
-          <div class="menu-text">
-            <h5>Log out</h5>
-            <p>Sign out of your account</p>
-          </div>
-        </button>
-      </div>
-    </main>
+      <!-- Logout -->
+      <button id="logoutBtn" class="menu-option logout-option">
+        <div class="menu-icon">
+          <i class="bi bi-box-arrow-right"></i>
+        </div>
 
-    <!-- our own footer goes here -->
-    <!-- <site-footer></site-footer> -->
+        <div class="menu-text">
+          <h5>Log out</h5>
+          <p>Sign out of your account</p>
+        </div>
+      </button>
+    </div>
+  </main>
 
-    <!---------------------------------------------->
-    <!-- Your own JavaScript scripts go here      -->
-    <!---------------------------------------------->
+  <!-- our own footer goes here -->
+  <!-- <site-footer></site-footer> -->
 
-    <script type="module" src="/src/app.js"></script>
-    <script type="module" src="/src/menu.js"></script>
-  </body>
+  <!---------------------------------------------->
+  <!-- Your own JavaScript scripts go here      -->
+  <!---------------------------------------------->
+
+  <script type="module" src="/src/app.js"></script>
+  <script type="module" src="/src/menu.js"></script>
+</body>
+
 </html>

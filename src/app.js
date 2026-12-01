@@ -24,10 +24,12 @@ function sayHello() {
   // TODO: implement your logic here
 }
 document.addEventListener("DOMContentLoaded", sayHello);
-function applyDarkMode() {
-  const enabled = localStorage.getItem("darkMode") === "true";
 
-  document.body.classList.toggle("dark-mode", enabled);
+
+export function applyDarkMode() {
+    const enabled = localStorage.getItem("darkMode") === "true";
+
+    document.documentElement.classList.toggle("dark-mode", enabled);
 }
 
-applyDarkMode();
+

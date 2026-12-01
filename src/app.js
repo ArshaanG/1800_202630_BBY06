@@ -19,11 +19,6 @@ if (!publicPaths.has(window.location.pathname)) {
     }
   });
 }
-// This is an example function. Replace it with your own logic.
-function sayHello() {
-  // TODO: implement your logic here
-}
-document.addEventListener("DOMContentLoaded", sayHello);
 
 
 export function applyDarkMode() {

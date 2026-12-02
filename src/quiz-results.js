@@ -2,23 +2,45 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { db } from "./firebaseConfig.js";
-import { doc, onSnapshot } from "firebase/firestore";
+import { doc, onSnapshot, collection, getDocs, writeBatch } from "firebase/firestore";
 
 const roomCode = new URLSearchParams(window.location.search).get("roomCode");
 const myId = sessionStorage.getItem("playerId");
+let isHost = false;
+let resultsDisplayed = false;
 
 const list = document.getElementById("results-list");
 const status = document.getElementById("results-status");
 const actions = document.getElementById("results-actions");
 
+async function deleteRoom() {
+    const roomRef = doc(db, "rooms", roomCode);
+    const messages = await getDocs(
+        collection(roomRef, "messages")
+    );
+
+    const batch = writeBatch(db);
+
+    messages.forEach((message) => {
+        batch.delete(message.ref);
+    });
+
+    batch.delete(roomRef);
+    await batch.commit();
+}
+
 onSnapshot(doc(db, "rooms", roomCode), (snap) => {
     if (!snap.exists()) {
+    if (!resultsDisplayed) {
         status.textContent = "This room is gone.";
         list.hidden = true;
-        return;
     }
+    actions.hidden = false;
+    return;
+}
 
     const data = snap.data();
+    isHost = data.hostId === myId;
     const total = data.quiz?.questions?.length || 0;
     const players = Object.entries(data.players || {});
     const finishedCount = players.filter(([, p]) => p.finished).length;
@@ -63,4 +85,19 @@ onSnapshot(doc(db, "rooms", roomCode), (snap) => {
 
     list.hidden = false;
     actions.hidden = false;
+    resultsDisplayed = true;
+});
+document.getElementById("return-button").addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    try {
+        if (isHost && resultsDisplayed) {
+            await deleteRoom();
+        }
+
+        window.location.href = "/main.html";
+    } catch (err) {
+        console.error("Failed to delete room:", err);
+        alert("Could not close the room. Please try again.");
+    }
 });

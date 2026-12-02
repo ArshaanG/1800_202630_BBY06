@@ -9,7 +9,7 @@ import { onAuthReady } from "/src/authentication.js";
 import { auth, db } from "./firebaseConfig.js";
 import {
     doc, getDoc, setDoc, updateDoc, deleteDoc,
-    onSnapshot, deleteField, serverTimestamp, runTransaction
+    onSnapshot, deleteField, serverTimestamp, runTransaction, Timestamp
 } from "firebase/firestore";
 
 let currentCode = null;
@@ -118,6 +118,7 @@ async function createRoom() {
 
     await setDoc(doc(db, "rooms", currentCode), {
         createdAt: serverTimestamp(),
+        expiresAt: Timestamp.fromMillis(Date.now() + 3 * 60 * 60 * 1000),
         hostId: playerId,
         players: { [playerId]: { name: getName(), ready: false } },
         ...(quiz && { quiz })

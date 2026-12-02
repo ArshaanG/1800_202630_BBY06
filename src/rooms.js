@@ -330,8 +330,19 @@ document.getElementById("gen-quiz-button").addEventListener("click", async () =>
     }
 });
 
-onAuthReady((user) => {
-    if (user) {
-        restoreRoom();
+onAuthReady(async (user) => {
+    if (!user) return;
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("roomCode")) {
+        await restoreRoom();
+    } else if (sessionStorage.getItem("pendingQuizId")) {
+        try {
+            await createRoom();
+        } catch (err) {
+            console.error("Failed to create room:", err);
+            alert("Could not create room.");
+        }
     }
 });

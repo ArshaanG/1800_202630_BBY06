@@ -7,7 +7,7 @@ import { onAuthReady } from "/src/authentication.js";
 
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
-// Get HTML elements
+// Profile form and interface elements.
 const profileForm = document.getElementById("profileForm");
 
 const profileImage = document.getElementById("profileImage");
@@ -28,14 +28,15 @@ const cancelButton = document.getElementById("cancelButton");
 const removePhoto = document.getElementById("removePhoto");
 const profileMessage = document.getElementById("profileMessage");
 
-// Default profile image
+// Default profile image.
 const defaultImage = "/Public/images/default-avatar.png";
 
+// Temporary image URL, saved form values, and authentication state.
 let currentImageURL = null;
 let savedData = {};
 let currentUser = null;
 
-// Load the user's profile from Firestore
+// Load the user's profile from Firestore after authentication.
 onAuthReady(async (user) => {
   if (!user) {
     window.location.href = "index.html";
@@ -60,6 +61,7 @@ onAuthReady(async (user) => {
 
       displayEmail.textContent = data.email || user.email;
 
+      // Retain the loaded values for restoring cancelled edits.
       savedData = getProfileData();
     } else {
       console.log("User profile not found in Firestore.");
@@ -70,7 +72,11 @@ onAuthReady(async (user) => {
   }
 });
 
-// Enable or disable form fields
+/**
+ * Enables or disables editable profile fields and updates button visibility.
+ *
+ * @param {boolean} enabled - Whether profile editing is enabled.
+ */
 function setEditing(enabled) {
   fullName.disabled = !enabled;
   username.disabled = !enabled;
@@ -81,7 +87,12 @@ function setEditing(enabled) {
   cancelButton.hidden = !enabled;
 }
 
-// Save current information temporarily
+/**
+ * Captures the current profile form values and displayed image URL.
+ * Used to restore the previous profile state when changes are cancelled.
+ *
+ * @returns {Object} Current profile values and image URL.
+ */
 function getProfileData() {
   return {
     fullName: fullName.value,
@@ -92,7 +103,7 @@ function getProfileData() {
   };
 }
 
-// Edit Profile
+// Preserve existing profile values before enabling editing.
 editButton.addEventListener("click", function () {
   savedData = getProfileData();
 
@@ -101,7 +112,7 @@ editButton.addEventListener("click", function () {
   profileMessage.textContent = "";
 });
 
-// Cancel Changes
+// Restore the saved profile values and exit editing mode.
 cancelButton.addEventListener("click", function () {
   fullName.value = savedData.fullName;
   username.value = savedData.username;
@@ -118,7 +129,7 @@ cancelButton.addEventListener("click", function () {
   profileMessage.style.color = "#777";
 });
 
-// Save Changes to Firestore
+// Validate and save profile information to Firestore.
 profileForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -135,6 +146,7 @@ profileForm.addEventListener("submit", async function (event) {
   try {
     const userRef = doc(db, "users", currentUser.uid);
 
+    // Merge updated profile fields without overwriting unrelated user data.
     await setDoc(
       userRef,
       {
@@ -146,6 +158,7 @@ profileForm.addEventListener("submit", async function (event) {
       { merge: true },
     );
 
+    // Update the displayed profile information after saving successfully.
     displayName.textContent = fullName.value || "Your Name";
     displayEmail.textContent = email.value;
 
@@ -166,7 +179,8 @@ profileForm.addEventListener("submit", async function (event) {
   }
 });
 
-// Upload and preview profile picture
+// Validate and preview a locally selected profile picture.
+// The image is temporary and is not uploaded to persistent storage.
 imageUpload.addEventListener("change", function () {
   const file = this.files[0];
 
@@ -186,6 +200,7 @@ imageUpload.addEventListener("change", function () {
     return;
   }
 
+  // Release the previous temporary image URL before creating another.
   if (currentImageURL) {
     URL.revokeObjectURL(currentImageURL);
   }
@@ -195,7 +210,7 @@ imageUpload.addEventListener("change", function () {
   profileImage.src = currentImageURL;
 });
 
-// Remove profile picture
+// Remove the temporary profile picture and restore the default avatar.
 removePhoto.addEventListener("click", function () {
   if (currentImageURL) {
     URL.revokeObjectURL(currentImageURL);
@@ -206,15 +221,17 @@ removePhoto.addEventListener("click", function () {
   imageUpload.value = "";
 });
 
-// Change Password Panel
+// Password change panel elements.
 const passwordButton = document.getElementById("passwordButton");
 const passwordPanel = document.getElementById("passwordPanel");
 
+// Toggle the visibility of the password change panel.
 passwordButton.addEventListener("click", function () {
   passwordPanel.hidden = !passwordPanel.hidden;
 });
 
-// Password form (Frontend demonstration only)
+// Password form demonstration.
+// Validates basic input but does not modify Firebase Authentication credentials.
 const passwordForm = document.getElementById("passwordForm");
 
 passwordForm.addEventListener("submit", function (event) {
@@ -234,17 +251,16 @@ passwordForm.addEventListener("submit", function (event) {
   passwordForm.reset();
 });
 
-// Privacy Settings Panel
+// Privacy settings panel elements.
 const privacyButton = document.getElementById("privacyButton");
 const privacyPanel = document.getElementById("privacyPanel");
 
+// Toggle the visibility of the privacy settings panel.
 privacyButton.addEventListener("click", function () {
   privacyPanel.hidden = !privacyPanel.hidden;
 });
 
-// Initial page state
+// Initialize the page in read-only profile mode.
 setEditing(false);
 
 savedData = getProfileData();
-// Check if Dark Mode was saved
-

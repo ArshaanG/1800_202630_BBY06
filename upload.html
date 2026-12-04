@@ -2,41 +2,33 @@
 <html lang="en">
 
 <head>
-  <title>My BCIT Project</title>
+  <title>Quiz Race|Upload PDF</title>
   <meta name="comp1800 template" content="My 1800 App" />
 
   <!-- Required meta tags -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Web Components for shared navbar and footer layout -->
-  <script type="module" src="/src/components/site-navbar.js"></script>
+  <!-- Shared footer component and page-specific stylesheet -->
   <script type="module" src="/src/components/site-footer.js"></script>
-  <!--<script type="module" src="/src/styles/style.css"></script>-->
   <link rel="stylesheet" href="/src/styles/upload.css" />
+
   <script>
-    //Necessary to avoid dark mode flash
+    // Apply the saved theme before rendering to prevent dark mode flash.
     if (localStorage.getItem("darkMode") === "true") {
       document.documentElement.classList.add("dark-mode");
     }
   </script>
-
 </head>
 
 <body>
-  <!------------------------------>
-  <!-- Your HTML Layout go here -->
-  <!------------------------------>
-
-  <!-- our own navbar goes here -->
   <site-navbar></site-navbar>
 
-  <!-- Main Content -->
   <main class="main-content">
-    <!-- Hidden PDF Input -->
+    <!-- Hidden file input opened by the Browse Files button -->
     <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
 
-    <!-- Upload Area -->
+    <!-- PDF selection and drag-and-drop area -->
     <section class="upload-area" id="dropArea">
       <h1>Upload PDF</h1>
       <p>Drag and drop a PDF here, or browse for a file.</p>
@@ -46,7 +38,7 @@
       <div id="uploadStatus" role="status"></div>
     </section>
 
-    <!-- Upload Complete Section -->
+    <!-- Success section displayed after uploading a PDF -->
     <section id="uploadDone" class="upload-done" hidden>
       <h2>Upload Complete</h2>
       <p id="uploadedFileName"></p>
@@ -54,19 +46,12 @@
       <button type="button" id="goToQuizButton">
         Continue to Settings
       </button>
-
-      <!-- <button type="button" id="backToDocumentsButton">
-        Upload Another PDF
-      </button> -->
     </section>
   </main>
 
-  <!-- our own footer goes here -->
   <site-footer></site-footer>
 
-  <!---------------------------------------------->
-  <!-- Your own JavaScript scripts go here      -->
-  <!---------------------------------------------->
+  <!-- Page-specific and shared application scripts -->
   <script type="module" src="/src/upload.js"></script>
   <script type="module" src="/src/app.js"></script>
 </body>

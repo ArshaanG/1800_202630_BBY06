@@ -1,36 +1,21 @@
-
-import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { applyDarkMode } from "/src/app.js";
 
-// Get all the switches
-const darkModeToggle =
-    document.getElementById("darkModeToggle");
-
-// Get the message element
-const settingsMessage =
-    document.getElementById("settingsMessage");
-
-// Load saved preferences
-
+// Settings interface elements.
+const darkModeToggle = document.getElementById("darkModeToggle");
+const settingsMessage = document.getElementById("settingsMessage");
 
 if (darkModeToggle) {
-    darkModeToggle.checked =
-        localStorage.getItem("darkMode") === "true";
-}
+    // Restore the saved appearance preference.
+    darkModeToggle.checked = localStorage.getItem("darkMode") === "true";
 
-
-// Change appearance
-if (darkModeToggle) {
+    // Save and immediately apply changes to the appearance preference.
     darkModeToggle.addEventListener("change", function () {
-        localStorage.setItem(
-            "darkMode",
-            darkModeToggle.checked
-        );
+        localStorage.setItem("darkMode", darkModeToggle.checked);
+
         document.body.classList.add("theme-transition");
         applyDarkMode();
 
-        settingsMessage.textContent =
-            "Appearance preference saved.";
+        settingsMessage.textContent = "Appearance preference saved.";
     });
 }

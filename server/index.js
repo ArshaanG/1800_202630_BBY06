@@ -4,24 +4,83 @@ import { mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, unlink, readdir, stat } from "node:fs/promises";
+import { join } from "node:path";
+import cors from "cors";
 
+// Environment configuration.
 dotenv.config({
     path: new URL("../.env", import.meta.url)
 });
 
 const apiKey = process.env.DEEPSEEK_API_KEY;
+
+// Express server configuration.
 const app = express();
+
+app.use("/api", cors({
+    origin: "https://quiz-race-1fa2e.web.app"
+}));
+
 const PORT = 3000;
 
 app.use(express.json());
 
+// Create the local upload directory if it does not exist.
 const uploadDirectory = fileURLToPath(
     new URL("./tmp/", import.meta.url)
 );
 
 mkdirSync(uploadDirectory, { recursive: true });
 
+// Expire local PDFs after one hour and check every ten minutes.
+const PDF_MAX_AGE = 60 * 60 * 1000;
+const CLEANUP_INTERVAL = 10 * 60 * 1000;
+
+/**
+ * Removes expired PDF uploads from the local upload directory.
+ * Only processes regular files matching the generated upload filename format.
+ */
+async function cleanupExpiredPDFs() {
+    try {
+        const files = await readdir(uploadDirectory, {
+            withFileTypes: true
+        });
+
+        const now = Date.now();
+
+        for (const file of files) {
+            if (
+                !file.isFile() ||
+                !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf$/i.test(file.name)
+            ) {
+                continue;
+            }
+
+            const filePath = join(uploadDirectory, file.name);
+
+            try {
+                const fileStats = await stat(filePath);
+
+                if (now - fileStats.mtimeMs >= PDF_MAX_AGE) {
+                    await unlink(filePath);
+                    console.log("Deleted expired PDF:", file.name);
+                }
+            } catch (error) {
+                if (error.code !== "ENOENT") {
+                    console.warn("PDF cleanup failed:", error.message);
+                }
+            }
+        }
+    } catch (error) {
+        console.error("Could not clean upload directory:", error.message);
+    }
+}
+
+// Clean expired uploads at startup and periodically while running.
+cleanupExpiredPDFs();
+setInterval(cleanupExpiredPDFs, CLEANUP_INTERVAL);
+// Assign each uploaded PDF a unique filename to avoid filename collisions.
 const storage = multer.diskStorage({
     destination: uploadDirectory,
     filename: (req, file, callback) => {
@@ -29,6 +88,7 @@ const storage = multer.diskStorage({
     }
 });
 
+// Accept one file of at most 10 MB with a PDF MIME type.
 const upload = multer({
     storage,
     limits: {
@@ -44,12 +104,26 @@ const upload = multer({
     }
 });
 
+/**
+ * Generates a quiz from a PDF using the DeepSeek API.
+ * Uploads the document, requests structured quiz data, validates the
+ * response, and attempts to delete the remote PDF after generation.
+ *
+ * @param {string} pdfPath - Path to the locally stored PDF.
+ * @param {Object} settings - Quiz generation settings.
+ * @param {number} settings.questionCount - Number of requested questions.
+ * @param {number} settings.difficulty - Requested difficulty level.
+ * @param {string} settings.courseName - Course providing additional context.
+ * @param {string} settings.topic - Requested quiz topic.
+ * @returns {Promise<Object>} Generated quiz containing a questions array.
+ * @throws {Error} If uploading, generation, or response validation fails.
+ */
 async function generateQuizFromPDF(pdfPath, settings) {
     if (!apiKey) {
         throw new Error("DEEPSEEK_API_KEY is missing.");
     }
 
-    // Upload the PDF to DeepSeek.
+    // Prepare the PDF for upload to DeepSeek.
     const pdfBuffer = await readFile(pdfPath);
 
     const formData = new FormData();
@@ -86,6 +160,7 @@ async function generateQuizFromPDF(pdfPath, settings) {
     }
 
     try {
+        // Specify the quiz settings and required JSON output format.
         const instructions = `
 Create a quiz using only the attached PDF.
 
@@ -131,6 +206,7 @@ Written answers must be short because grading uses exact text matching.
 Do not include Markdown or explanations outside the JSON.
 `;
 
+        // Request quiz generation using the previously uploaded PDF.
         const response = await fetch(
             "https://api.deepseek.com/chat/completions",
             {
@@ -177,12 +253,14 @@ Do not include Markdown or explanations outside the JSON.
 
         const choice = result.choices?.[0];
 
+        // Reject incomplete responses, including those cut off by token limits.
         if (choice?.finish_reason !== "stop") {
             throw new Error("DeepSeek did not finish generating the quiz.");
         }
 
         const quiz = JSON.parse(choice.message.content);
 
+        // Ensure the response contains the requested number of questions.
         if (
             !Array.isArray(quiz.questions) ||
             quiz.questions.length !== settings.questionCount
@@ -190,11 +268,12 @@ Do not include Markdown or explanations outside the JSON.
             throw new Error("DeepSeek returned an unexpected question count.");
         }
 
+        // Log token consumption to monitor API usage.
         console.log("Generation token usage:", result.usage);
 
         return quiz;
     } finally {
-        // Remove DeepSeek's uploaded copy after the request finishes.
+        // Attempt remote file cleanup regardless of generation success.
         try {
             const deletion = await fetch(
                 `https://api.deepseek.com/files/${uploaded.id}`,
@@ -216,6 +295,10 @@ Do not include Markdown or explanations outside the JSON.
     }
 }
 
+/**
+ * GET /api/health
+ * Confirms that the backend is running and responding to requests.
+ */
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
@@ -223,6 +306,11 @@ app.get("/api/health", (req, res) => {
     });
 });
 
+/**
+ * POST /api/uploads
+ * Accepts a PDF through multipart form data under the field "pdf".
+ * Returns an upload ID for subsequent quiz generation requests.
+ */
 app.post("/api/uploads", upload.single("pdf"), (req, res) => {
     if (!req.file) {
         return res.status(400).json({
@@ -230,15 +318,23 @@ app.post("/api/uploads", upload.single("pdf"), (req, res) => {
         });
     }
 
+    // Return the filename without its extension as the upload ID.
     const uploadId = req.file.filename.replace(/\.pdf$/, "");
 
     res.status(201).json({ uploadId });
 });
 
+/**
+ * POST /api/generate-quiz
+ * Validates the upload ID and question count, locates the uploaded PDF,
+ * and generates a quiz using the submitted settings.
+ * Returns the generated quiz as JSON.
+ * Attempts to delete the local PDF after generation succeeds or fails.
+ */
 app.post("/api/generate-quiz", async (req, res, next) => {
     const { uploadId, questionCount } = req.body;
 
-    // Only accept IDs generated by the upload endpoint.
+    // Require a UUID-shaped upload ID to prevent arbitrary file paths.
     const validUploadId =
         typeof uploadId === "string" &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -250,6 +346,7 @@ app.post("/api/generate-quiz", async (req, res, next) => {
         });
     }
 
+    // Restrict the number of questions requested per generation.
     if (
         !Number.isInteger(questionCount) ||
         questionCount < 1 ||
@@ -264,6 +361,7 @@ app.post("/api/generate-quiz", async (req, res, next) => {
         new URL(`./tmp/${uploadId}.pdf`, import.meta.url)
     );
 
+    // Confirm that the local PDF exists before contacting DeepSeek.
     try {
         await access(pdfPath);
     } catch (error) {
@@ -276,30 +374,8 @@ app.post("/api/generate-quiz", async (req, res, next) => {
         return next(error);
     }
 
-    //     // Temporary test data. No AI request is made.
-    //     res.json({
-    //         questions: [
-    //             {
-    //                 type: "four_choice",
-    //                 question: "What is 2 + 2?",
-    //                 answers: ["3", "4", "5", "6"],
-    //                 correctAnswer: "4"
-    //             },
-    //             {
-    //                 type: "two_choice",
-    //                 question: "Earth orbits the Sun.",
-    //                 answers: ["True", "False"],
-    //                 correctAnswer: "True"
-    //             },
-    //             {
-    //                 type: "written",
-    //                 question: "What is the capital of Canada?",
-    //                 correctAnswer: "Ottawa"
-    //             }
-    //         ]
-    //     });
-    // });
     try {
+        // Normalize settings and limit the length of contextual text.
         const quiz = await generateQuizFromPDF(pdfPath, {
             questionCount,
             difficulty: Number(req.body.difficulty),
@@ -314,8 +390,21 @@ app.post("/api/generate-quiz", async (req, res, next) => {
         res.status(502).json({
             error: "AI generation failed. Check the backend terminal for details."
         });
+    } finally {
+        // Delete the local PDF after the generation attempt.
+        try {
+            await unlink(pdfPath);
+        } catch (error) {
+            console.warn("Could not delete local PDF:", error.message);
+        }
     }
 });
+
+/**
+ * Express error-handling middleware.
+ * Returns client errors for Multer failures and a generic server error
+ * for other exceptions passed to the middleware.
+ */
 app.use((error, req, res, next) => {
     if (error instanceof multer.MulterError) {
         return res.status(400).json({
@@ -332,6 +421,7 @@ app.use((error, req, res, next) => {
     });
 });
 
+// Start the backend server.
 app.listen(PORT, () => {
     console.log(`Backend running at http://localhost:${PORT}`);
 });

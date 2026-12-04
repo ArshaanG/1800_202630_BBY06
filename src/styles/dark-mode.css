@@ -1,66 +1,72 @@
 /* DARK MODE */
-
-body.dark-mode {
-  background-color: #140a0e !important;
-  color: #fff6f8 !important;
-  background-image: none !important;
+html.dark-mode {
+    background-color: #140a0e;
+    color-scheme: dark;
+}
+body.theme-transition {
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+}
+
+html.dark-mode body {
+  background-color: #140a0e !important;
+  color: #fff6f8 !important;
+  background-image: none !important;
   scrollbar-color: #b05570 #140a0e;
 }
 
 /* MAIN */
 
-body.dark-mode main {
+html.dark-mode body main {
   background-color: #140a0e !important;
   color: #fff6f8 !important;
 }
 
-body.dark-mode main .container,
-body.dark-mode main .row,
-body.dark-mode main section,
-body.dark-mode main > * {
+html.dark-mode body main .container,
+html.dark-mode body main .row,
+html.dark-mode body main section,
+html.dark-mode body main > * {
   background-color: #140a0e !important;
   color: #fff6f8 !important;
 }
 
 /* HEADINGS */
 
-body.dark-mode main h1,
-body.dark-mode main h2,
-body.dark-mode main h3,
-body.dark-mode main h4,
-body.dark-mode main h5,
-body.dark-mode main h6 {
+html.dark-mode body main h1,
+html.dark-mode body main h2,
+html.dark-mode body main h3,
+html.dark-mode body main h4,
+html.dark-mode body main h5,
+html.dark-mode body main h6 {
   color: #fff6f8 !important;
 }
 
-body.dark-mode main h1 {
+html.dark-mode body main h1 {
   text-shadow: 0 0 22px rgba(218, 123, 147, 0.35);
 }
 
 /* TEXT */
 
-body.dark-mode main p,
-body.dark-mode main label,
-body.dark-mode main li,
-body.dark-mode main td,
-body.dark-mode main th {
+html.dark-mode body main p,
+html.dark-mode body main label,
+html.dark-mode body main li,
+html.dark-mode body main td,
+html.dark-mode body main th {
   color: #a9bec4 !important;
 }
 
-body.dark-mode main strong,
-body.dark-mode main b {
+html.dark-mode body main strong,
+html.dark-mode body main b {
   color: #fff6f8 !important;
 }
 
 /* CARDS */
 
-body.dark-mode main .card,
-body.dark-mode main .settings-card,
-body.dark-mode main .setting-item,
-body.dark-mode main .menu-card {
+html.dark-mode body main .card,
+html.dark-mode body main .settings-card,
+html.dark-mode body main .setting-item,
+html.dark-mode body main .menu-card {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border: 1px solid #376e6f !important;
@@ -68,9 +74,9 @@ body.dark-mode main .menu-card {
   transition: all 0.25s ease;
 }
 
-body.dark-mode main .card:hover,
-body.dark-mode main .settings-card:hover,
-body.dark-mode main .setting-item:hover {
+html.dark-mode body main .card:hover,
+html.dark-mode body main .settings-card:hover,
+html.dark-mode body main .setting-item:hover {
   background-color: #264544 !important;
   border-color: #da7b93 !important;
   transform: translateY(-3px);
@@ -79,14 +85,14 @@ body.dark-mode main .setting-item:hover {
 
 /* MENU */
 
-body.dark-mode main .menu-option {
+html.dark-mode body main .menu-option {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border: 1px solid #376e6f !important;
   transition: all 0.25s ease;
 }
 
-body.dark-mode main .menu-option:hover {
+html.dark-mode body main .menu-option:hover {
   background-color: #264544 !important;
   border-color: #6fb8b3 !important;
   color: #fff6f8 !important;
@@ -94,35 +100,35 @@ body.dark-mode main .menu-option:hover {
   box-shadow: 0 12px 30px rgba(111, 184, 179, 0.18);
 }
 
-body.dark-mode main .menu-option h5 {
+html.dark-mode body main .menu-option h5 {
   color: #fff6f8 !important;
 }
 
-body.dark-mode main .menu-option p {
+html.dark-mode body main .menu-option p {
   color: #a9bec4 !important;
 }
 
 /* ICONS */
 
-body.dark-mode main i,
-body.dark-mode main .bi {
+html.dark-mode body main i,
+html.dark-mode body main .bi {
   color: #6fb8b3 !important;
 }
 
-body.dark-mode main .menu-option i,
-body.dark-mode main .menu-option .bi {
+html.dark-mode body main .menu-option i,
+html.dark-mode body main .menu-option .bi {
   transition: all 0.25s ease;
 }
 
-body.dark-mode main .menu-option:hover i,
-body.dark-mode main .menu-option:hover .bi {
+html.dark-mode body main .menu-option:hover i,
+html.dark-mode body main .menu-option:hover .bi {
   color: #f6c1cf !important;
   transform: scale(1.15);
 }
 
 /* BUTTONS */
 
-body.dark-mode main .btn-primary {
+html.dark-mode body main .btn-primary {
   background: linear-gradient(135deg, #da7b93, #b05570) !important;
   border-color: transparent !important;
   color: #140a0e !important;
@@ -130,35 +136,35 @@ body.dark-mode main .btn-primary {
   box-shadow: 0 5px 18px rgba(218, 123, 147, 0.35) !important;
 }
 
-body.dark-mode main .btn-primary:hover {
+html.dark-mode body main .btn-primary:hover {
   background: #f6c1cf !important;
   border-color: #f6c1cf !important;
   color: #140a0e !important;
   transform: translateY(-2px);
 }
 
-body.dark-mode main .btn-secondary {
+html.dark-mode body main .btn-secondary {
   background-color: #1c3334 !important;
   border-color: #376e6f !important;
   color: #fff6f8 !important;
 }
 
-body.dark-mode main .btn-secondary:hover {
+html.dark-mode body main .btn-secondary:hover {
   background-color: #264544 !important;
   border-color: #6fb8b3 !important;
   color: #6fb8b3 !important;
 }
 
-body.dark-mode main .btn-warning,
-body.dark-mode main .btn-gold {
+html.dark-mode body main .btn-warning,
+html.dark-mode body main .btn-gold {
   background-color: #f6c1cf !important;
   border-color: #f6c1cf !important;
   color: #140a0e !important;
   font-weight: bold;
 }
 
-body.dark-mode main .btn-warning:hover,
-body.dark-mode main .btn-gold:hover {
+html.dark-mode body main .btn-warning:hover,
+html.dark-mode body main .btn-gold:hover {
   background-color: #fbd9e2 !important;
   border-color: #fbd9e2 !important;
   color: #140a0e !important;
@@ -166,88 +172,88 @@ body.dark-mode main .btn-gold:hover {
 
 /* INPUTS */
 
-body.dark-mode main input,
-body.dark-mode main textarea,
-body.dark-mode main select {
+html.dark-mode body main input,
+html.dark-mode body main textarea,
+html.dark-mode body main select {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border: 1px solid #376e6f !important;
 }
 
-body.dark-mode main input:focus,
-body.dark-mode main textarea:focus,
-body.dark-mode main select:focus {
+html.dark-mode body main input:focus,
+html.dark-mode body main textarea:focus,
+html.dark-mode body main select:focus {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border-color: #6fb8b3 !important;
 }
 
-body.dark-mode main input::placeholder,
-body.dark-mode main textarea::placeholder {
+html.dark-mode body main input::placeholder,
+html.dark-mode body main textarea::placeholder {
   color: #a9bec4 !important;
 }
 
 /* LINKS */
 
-body.dark-mode main a {
+html.dark-mode body main a {
   color: #6fb8b3 !important;
 }
 
-body.dark-mode main a:hover {
+html.dark-mode body main a:hover {
   color: #f6c1cf !important;
 }
 
-body.dark-mode main a:hover i,
-body.dark-mode main a:hover .bi {
+html.dark-mode body main a:hover i,
+html.dark-mode body main a:hover .bi {
   color: #f6c1cf !important;
 }
 
 /* TABLE */
 
-body.dark-mode main table {
+html.dark-mode body main table {
   color: #fff6f8 !important;
   border-color: #376e6f !important;
 }
 
-body.dark-mode main thead {
+html.dark-mode body main thead {
   background: linear-gradient(90deg, #da7b93, #b05570) !important;
   color: #140a0e !important;
 }
 
-body.dark-mode main thead th {
+html.dark-mode body main thead th {
   color: #140a0e !important;
 }
 
-body.dark-mode main tbody {
+html.dark-mode body main tbody {
   background-color: #1c3334 !important;
 }
 
-body.dark-mode main tr {
+html.dark-mode body main tr {
   border-color: #376e6f !important;
 }
 
-body.dark-mode main tbody tr:hover {
+html.dark-mode body main tbody tr:hover {
   background-color: #264544 !important;
 }
 
 /* OTHER */
 
-body.dark-mode main hr {
+html.dark-mode body main hr {
   border-color: #b05570 !important;
   opacity: 0.6 !important;
 }
 
-body.dark-mode main .badge {
+html.dark-mode body main .badge {
   background-color: #da7b93 !important;
   color: #140a0e !important;
 }
 
-body.dark-mode main .badge.bg-warning {
+html.dark-mode body main .badge.bg-warning {
   background-color: #f6c1cf !important;
   color: #140a0e !important;
 }
 
-body.dark-mode main .alert {
+html.dark-mode body main .alert {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border-color: #376e6f !important;
@@ -255,180 +261,180 @@ body.dark-mode main .alert {
 
 /* TOP NAVBAR */
 
-body.dark-mode site-navbar .navbar {
+html.dark-mode body site-navbar .navbar {
   background-color: #140a0e !important;
   background-image: none !important;
   border-bottom: 2px solid #da7b93 !important;
   box-shadow: 0 5px 20px rgba(8, 3, 5, 0.6) !important;
 }
 
-body.dark-mode site-navbar .container-fluid {
+html.dark-mode body site-navbar .container-fluid {
   background-color: #140a0e !important;
 }
 
-body.dark-mode site-navbar .navbar-brand {
+html.dark-mode body site-navbar .navbar-brand {
   color: #f6c1cf !important;
   font-weight: bold;
 }
 
-body.dark-mode site-navbar .nav-link {
+html.dark-mode body site-navbar .nav-link {
   color: #fff6f8 !important;
 }
 
-body.dark-mode site-navbar .nav-link:hover {
+html.dark-mode body site-navbar .nav-link:hover {
   color: #6fb8b3 !important;
 }
 
 /* LOGIN */
 
-body.dark-mode site-navbar .btn-outline-light {
+html.dark-mode body site-navbar .btn-outline-light {
   color: #6fb8b3 !important;
   border-color: #6fb8b3 !important;
 }
 
-body.dark-mode site-navbar .btn-outline-light:hover {
+html.dark-mode body site-navbar .btn-outline-light:hover {
   background-color: #6fb8b3 !important;
   color: #140a0e !important;
 }
 
 /* NAVBAR BUTTON */
 
-body.dark-mode site-navbar .navbar-toggler {
+html.dark-mode body site-navbar .navbar-toggler {
   border-color: #376e6f !important;
 }
 
-body.dark-mode site-navbar .navbar-toggler-icon {
+html.dark-mode body site-navbar .navbar-toggler-icon {
   filter: brightness(0) invert(1);
 }
 
 /* BOTTOM NAVBAR */
 
-body.dark-mode .navbar.fixed-bottom {
+html.dark-mode body .navbar.fixed-bottom {
   background-color: #140a0e !important;
   background-image: none !important;
   border-top: 2px solid #b05570 !important;
   box-shadow: 0 -5px 20px rgba(8, 3, 5, 0.6) !important;
 }
 
-body.dark-mode .navbar.fixed-bottom .container-fluid {
+html.dark-mode body .navbar.fixed-bottom .container-fluid {
   background-color: #140a0e !important;
 }
 
-body.dark-mode .navbar.fixed-bottom a,
-body.dark-mode .navbar.fixed-bottom small,
-body.dark-mode .navbar.fixed-bottom i {
+html.dark-mode body .navbar.fixed-bottom a,
+html.dark-mode body .navbar.fixed-bottom small,
+html.dark-mode body .navbar.fixed-bottom i {
   color: #a9bec4 !important;
 }
 
-body.dark-mode .navbar.fixed-bottom a:hover,
-body.dark-mode .navbar.fixed-bottom a:hover i {
+html.dark-mode body .navbar.fixed-bottom a:hover,
+html.dark-mode body .navbar.fixed-bottom a:hover i {
   color: #6fb8b3 !important;
 }
 
-body.dark-mode .navbar.fixed-bottom a.active {
+html.dark-mode body .navbar.fixed-bottom a.active {
   color: #fff6f8 !important;
   font-weight: bold;
 }
 
-body.dark-mode .navbar.fixed-bottom a.active i {
+html.dark-mode body .navbar.fixed-bottom a.active i {
   color: #da7b93 !important;
   transform: scale(1.12);
 }
 
 /* DARK MODE SWITCH */
 
-body.dark-mode main .form-check-input {
+html.dark-mode body main .form-check-input {
   background-color: #264544 !important;
   border-color: #376e6f !important;
 }
 
-body.dark-mode main .form-check-input:checked {
+html.dark-mode body main .form-check-input:checked {
   background-color: #da7b93 !important;
   border-color: #da7b93 !important;
 }
 
 /* TEXT SELECTION */
 
-body.dark-mode ::selection {
+html.dark-mode body ::selection {
   background-color: #f6c1cf;
   color: #140a0e;
 }
 
 /* QUIZ SCORES */
 
-body.dark-mode main .score,
-body.dark-mode main .points,
-body.dark-mode main .score-value {
+html.dark-mode body main .score,
+html.dark-mode body main .points,
+html.dark-mode body main .score-value {
   color: #f6c1cf !important;
   font-weight: bold;
 }
 
-body.dark-mode main .correct {
+html.dark-mode body main .correct {
   color: #6fb8b3 !important;
 }
 
-body.dark-mode main .question-number {
+html.dark-mode body main .question-number {
   color: #da7b93 !important;
   font-weight: bold;
 }
 
 /* QUIZ HIGHLIGHT */
 
-body.dark-mode main .quiz-highlight {
+html.dark-mode body main .quiz-highlight {
   border: 1px solid #da7b93 !important;
   box-shadow: 0 0 22px rgba(218, 123, 147, 0.28) !important;
 }
 
 /* EXTRA HIGHLIGHTS */
 
-body.dark-mode main .desert-highlight {
+html.dark-mode body main .desert-highlight {
   color: #f6c1cf !important;
 }
 
-body.dark-mode main .orange-highlight {
+html.dark-mode body main .orange-highlight {
   color: #da7b93 !important;
 }
 
 /* SAVED QUIZZES / LEADERBOARD */
 
-body.dark-mode main .list-group {
+html.dark-mode body main .list-group {
   background-color: #1c3334 !important;
 }
 
-body.dark-mode main .list-group-item {
+html.dark-mode body main .list-group-item {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
   border-color: #376e6f !important;
 }
 
-body.dark-mode main .list-group-item strong,
-body.dark-mode main .list-group-item b,
-body.dark-mode main .list-group-item .fw-bold {
+html.dark-mode body main .list-group-item strong,
+html.dark-mode body main .list-group-item b,
+html.dark-mode body main .list-group-item .fw-bold {
   color: #fff6f8 !important;
 }
 
-body.dark-mode main .list-group-item .rank {
+html.dark-mode body main .list-group-item .rank {
   color: #a9bec4 !important;
 }
 
-body.dark-mode main .list-group-item span {
+html.dark-mode body main .list-group-item span {
   color: #a9bec4 !important;
 }
 
-body.dark-mode main .list-group-item:first-child {
+html.dark-mode body main .list-group-item:first-child {
   background-color: #264544 !important;
 }
 
-body.dark-mode main .list-group-item .badge {
+html.dark-mode body main .list-group-item .badge {
   background-color: #da7b93 !important;
   color: #140a0e !important;
 }
 
-body.dark-mode #saved-quizzes {
+html.dark-mode body #saved-quizzes {
   background-color: #1c3334 !important;
 }
 
-body.dark-mode #saved-quizzes li {
+html.dark-mode body #saved-quizzes li {
   background-color: #1c3334 !important;
   color: #fff6f8 !important;
 }

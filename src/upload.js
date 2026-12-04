@@ -1,99 +1,63 @@
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "/dark-mode.css";
-import { auth, db } from "./firebaseConfig.js";
 
+import { auth } from "./firebaseConfig.js";
 import { onAuthStateChanged } from "firebase/auth";
+import { apiUrl } from "./api.js";
 
-import {
-    collection,
-    addDoc,
-    getDocs,
-    deleteDoc,
-    doc,
-    updateDoc,
-    query,
-    orderBy,
-    serverTimestamp
-} from "firebase/firestore";
-
-
-// HTML elements
+// HTML element references.
 const pdfInput = document.getElementById("pdfInput");
-//const uploadButton = document.getElementById("uploadButton");
 const browseButton = document.getElementById("browseButton");
 const dropArea = document.getElementById("dropArea");
-const fileList = document.getElementById("fileList");
-const searchInput = document.getElementById("searchInput");
 const uploadStatus = document.getElementById("uploadStatus");
-const fileCount = document.getElementById("fileCount");
-//const userName = document.getElementById("userName");
 const uploadDone = document.getElementById("uploadDone");
 const uploadedFileName = document.getElementById("uploadedFileName");
 const goToQuizButton = document.getElementById("goToQuizButton");
-const backToDocumentsButton = document.getElementById("backToDocumentsButton");
 
+// Authentication and upload state.
 let currentUser = null;
-// let documents = [];
-// let currentView = "documents";
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
-
 let currentUploadId = null;
 let isUploading = false;
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
-// Check login
-onAuthStateChanged(auth, async (user) => {
-
+// Redirect unauthenticated users to the login page.
+onAuthStateChanged(auth, (user) => {
     if (!user) {
         window.location.href = "/login.html";
         return;
     }
 
     currentUser = user;
-
-    // userName.textContent =
-    //     user.displayName || user.email;
-
-    //await loadDocuments();
-
 });
 
-
-// Open file picker
-// uploadButton.addEventListener("click", () => {
-//     pdfInput.click();
-// });
-
+// Open the file picker.
 browseButton.addEventListener("click", () => {
     pdfInput.click();
 });
 
-
-// Detect when the user selects PDF files
+// Process files selected through the file picker.
 pdfInput.addEventListener("change", async (event) => {
-
     const selectedFiles = event.target.files;
 
     if (!selectedFiles || selectedFiles.length === 0) {
         return;
     }
 
-    // Upload the selected files
     await handleFiles(selectedFiles);
 
-    // Reset input so the same PDF can be selected again
+    // Reset the input so the same PDF can be selected again.
     pdfInput.value = "";
-
 });
 
-
-
-// Validate PDF
+/**
+ * Checks whether a file has a PDF MIME type, extension, and header.
+ * This is a preliminary format check, not full PDF content validation.
+ *
+ * @param {File} file - The file to validate.
+ * @returns {Promise<boolean>} Whether the file passes validation.
+ */
 async function isValidPDF(file) {
-
     if (
         file.type !== "application/pdf" ||
         !file.name.toLowerCase().endsWith(".pdf")
@@ -105,6 +69,14 @@ async function isValidPDF(file) {
 
     return header === "%PDF-";
 }
+
+/**
+ * Validates and uploads a single selected or dropped PDF.
+ * Prevents overlapping uploads and manages the upload status and controls.
+ *
+ * @param {FileList} files - Files selected or dropped by the user.
+ * @returns {Promise<void>}
+ */
 async function handleFiles(files) {
     if (!currentUser || isUploading || files.length === 0) {
         return;
@@ -118,7 +90,6 @@ async function handleFiles(files) {
     const file = files[0];
 
     isUploading = true;
-    //uploadButton.disabled = true;
     browseButton.disabled = true;
 
     try {
@@ -135,12 +106,20 @@ async function handleFiles(files) {
         console.error(error);
         uploadStatus.textContent = `Upload failed: ${error.message}`;
     } finally {
+        // Restore upload controls regardless of success or failure.
         isUploading = false;
-        //uploadButton.disabled = false;
         browseButton.disabled = false;
     }
 }
 
+/**
+ * Sends a PDF to the backend and stores the returned upload ID.
+ * Updates the interface to display the successful upload.
+ *
+ * @param {File} file - The validated PDF to upload.
+ * @returns {Promise<void>}
+ * @throws {Error} If the server response is invalid or the upload fails.
+ */
 async function uploadPDF(file) {
     currentUploadId = null;
     uploadStatus.textContent = `Uploading ${file.name}...`;
@@ -148,10 +127,17 @@ async function uploadPDF(file) {
     const formData = new FormData();
     formData.append("pdf", file);
 
-    const response = await fetch("/api/uploads", {
+    const response = await fetch(apiUrl("/api/uploads"), {
         method: "POST",
         body: formData
     });
+
+    // Check the response format before attempting to parse JSON.
+    const contentType = response.headers.get("content-type") ?? "";
+
+    if (!contentType.includes("application/json")) {
+        throw new Error(`The upload server returned an unexpected response (HTTP ${response.status}).`);
+    }
 
     const result = await response.json();
 
@@ -163,6 +149,7 @@ async function uploadPDF(file) {
         throw new Error("The server did not return an upload ID.");
     }
 
+    // Retain upload information for the generation settings page.
     currentUploadId = result.uploadId;
     pdfInput.dataset.uploadedFileName = file.name;
     uploadStatus.textContent = `${file.name} uploaded successfully!`;
@@ -170,63 +157,38 @@ async function uploadPDF(file) {
     showUploadDone(file.name);
 }
 
-
-
+/**
+ * Hides the upload interface and displays the successful upload section.
+ *
+ * @param {string} fileName - The name of the uploaded PDF.
+ */
 function showUploadDone(fileName) {
-
-    // Hide the upload dropArea
     dropArea.hidden = true;
-
-    // Hide the footer
     document.querySelector("site-footer").hidden = true;
 
-    // Show the success section
     uploadDone.hidden = false;
-
-    // Display uploaded file name
     uploadedFileName.textContent = `Uploaded file: ${fileName}`;
-
 }
 
-// Drag and drop
+// Drag-and-drop event listeners.
 dropArea.addEventListener("dragover", (event) => {
-
     event.preventDefault();
-
     dropArea.classList.add("drag-over");
-
 });
-
 
 dropArea.addEventListener("dragleave", () => {
-
     dropArea.classList.remove("drag-over");
-
 });
 
-
 dropArea.addEventListener("drop", async (event) => {
-
     event.preventDefault();
-
     dropArea.classList.remove("drag-over");
 
     await handleFiles(event.dataTransfer.files);
-
 });
 
-
-// Format file size
-function formatFileSize(bytes) {
-
-    if (bytes < 1024 * 1024) {
-        return (bytes / 1024).toFixed(1) + " KB";
-    }
-
-    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-
-}
-// Go to Quiz page
+// Save upload information to the room's generation draft before returning
+// to generation settings.
 goToQuizButton.addEventListener("click", () => {
     if (!currentUploadId) {
         return;
@@ -241,10 +203,12 @@ goToQuizButton.addEventListener("click", () => {
         return;
     }
 
+    // Use a room-specific storage key to keep generation drafts separate.
     const storageKey = `quizGeneration:${roomCode}`;
 
     let draft = {};
 
+    // Preserve existing generation settings, or recover from invalid JSON.
     try {
         draft = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
     } catch {
@@ -259,21 +223,3 @@ goToQuizButton.addEventListener("click", () => {
     window.location.href =
         `/gen-settings.html?roomCode=${encodeURIComponent(roomCode)}`;
 });
-
-// Return to documents
-// backToDocumentsButton.addEventListener("click", () => {
-
-//     uploadDone.hidden = true;
-
-//     document.querySelector(".dashboard").hidden = false;
-//     document.querySelector("site-footer").hidden = false;
-
-// });
-
-// function applyDarkMode() {
-//     const enabled = localStorage.getItem("darkMode") === "true";
-
-//     document.body.classList.toggle("dark-mode", enabled);
-// }
-
-// applyDarkMode();

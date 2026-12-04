@@ -1,5 +1,2 @@
-
-import "bootstrap/dist/css/bootstrap.min.css";
+// Load Bootstrap Icons for this page.
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "/dark-mode.css";
-// Check if Dark Mode was saved

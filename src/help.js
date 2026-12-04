@@ -1,7 +1,2 @@
-import "bootstrap/dist/css/bootstrap.min.css";
+// Load Bootstrap Icons for the help page.
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-// Check if Dark Mode was saved
-
-

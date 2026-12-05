@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>Quiz Race|Upload PDF</title>
+  <meta name="comp1800 template" content="My 1800 App" />
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Shared footer component and page-specific stylesheet -->
+  <script type="module" src="/src/components/site-footer.js"></script>
+  <link rel="stylesheet" href="/src/styles/upload.css" />
+
+  <script>
+    // Apply the saved theme before rendering to prevent dark mode flash.
+    if (localStorage.getItem("darkMode") === "true") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+</head>
+
+<body>
+  <site-navbar></site-navbar>
+
+  <main class="main-content">
+    <!-- Hidden file input opened by the Browse Files button -->
+    <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
+
+    <!-- PDF selection and drag-and-drop area -->
+    <section class="upload-area" id="dropArea">
+      <h1>Upload PDF</h1>
+      <p>Drag and drop a PDF here, or browse for a file.</p>
+
+      <button type="button" id="browseButton">Browse Files</button>
+
+      <div id="uploadStatus" role="status"></div>
+    </section>
+
+    <!-- Success section displayed after uploading a PDF -->
+    <section id="uploadDone" class="upload-done" hidden>
+      <h2>Upload Complete</h2>
+      <p id="uploadedFileName"></p>
+
+      <button type="button" id="goToQuizButton">
+        Continue to Settings
+      </button>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <!-- Page-specific and shared application scripts -->
+  <script type="module" src="/src/upload.js"></script>
+  <script type="module" src="/src/app.js"></script>
+</body>
+
+</html>

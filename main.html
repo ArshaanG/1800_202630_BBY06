@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>Quiz Race</title>
+  <meta name="comp1800 template" content="My 1800 App" />
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Web Components for shared navbar and footer layout -->
+  <script type="module" src="/src/components/site-navbar.js"></script>
+  <script type="module" src="/src/components/site-footer.js"></script>
+  <script>
+    //Necessary to avoid dark mode flash
+    if (localStorage.getItem("darkMode") === "true") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <site-navbar></site-navbar>
+
+  <!-- Main content -->
+  <div class="container-fluid p-5">
+    <div class="container p-5">
+      <h1 class="display-4">Hi <span id="name-goes-here">friend!</span></h1>
+      <hr />
+      <h2 class="h4 mt-4">View saved quizzes</h2>
+      <ul id="saved-quizzes" class="list-group"></ul>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <site-footer></site-footer>
+
+  <!-- JavaScript -->
+  <script type="module" src="/src/app.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

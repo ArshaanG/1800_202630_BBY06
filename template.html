@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Quiz Race</title>
+  <meta name="comp1800 template" content="My 1800 App">
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Shared footer component -->
+  <script type="module" src="/src/components/site-footer.js"></script>
+
+  <script>
+    // Apply the saved theme before rendering to prevent dark mode flash.
+    if (localStorage.getItem("darkMode") === "true") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+</head>
+
+<body>
+  <site-navbar></site-navbar>
+
+  <main class="container pt-4" style="max-width: 720px; padding-bottom: 300px;">
+
+    <!-- Multiplayer race progress -->
+    <div class="bg-dark text-white rounded-4 p-3 mb-4">
+      <h2 class="h5 mb-3">Race progress</h2>
+
+      <div id="raceTrack">
+        <p class="text-white-50 mb-0">Loading players...</p>
+      </div>
+    </div>
+
+    <!-- Current question and quiz progress -->
+    <p id="questionProgress" class="text-body-secondary mb-2">Loading quiz…</p>
+
+    <h1 id="questionText" class="h3 mb-4"></h1>
+
+    <!-- Four-choice answer format -->
+    <fieldset id="multipleAnswers">
+      <legend class="fs-6">Choose one answer:</legend>
+
+      <div class="row g-3">
+        <div class="col-12 col-sm-6">
+          <input type="radio" class="btn-check" name="multipleAnswer" id="answerA">
+          <label class="btn btn-outline-primary w-100 p-3 text-start" for="answerA">
+            <strong>A.</strong> First answer
+          </label>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <input type="radio" class="btn-check" name="multipleAnswer" id="answerB">
+          <label class="btn btn-outline-primary w-100 p-3 text-start" for="answerB">
+            <strong>B.</strong> Second answer
+          </label>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <input type="radio" class="btn-check" name="multipleAnswer" id="answerC">
+          <label class="btn btn-outline-primary w-100 p-3 text-start" for="answerC">
+            <strong>C.</strong> Third answer
+          </label>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <input type="radio" class="btn-check" name="multipleAnswer" id="answerD">
+          <label class="btn btn-outline-primary w-100 p-3 text-start" for="answerD">
+            <strong>D.</strong> Fourth answer
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Written answer format -->
+    <fieldset id="writtenAnswers" hidden>
+      <legend class="fs-6">Write your answer:</legend>
+
+      <label class="d-block">
+        Your answer
+        <input type="text" class="form-control form-control-lg mt-2" placeholder="Type your answer here">
+      </label>
+    </fieldset>
+
+    <!-- True or false answer format -->
+    <fieldset id="trueFalseAnswers" hidden>
+      <legend class="fs-6">Is this statement true or false?</legend>
+
+      <div class="row g-3">
+        <div class="col-6">
+          <input type="radio" class="btn-check" name="trueFalseAnswer" id="answerTrue">
+          <label class="btn btn-outline-primary btn-lg w-100 py-3" for="answerTrue">
+            True
+          </label>
+        </div>
+
+        <div class="col-6">
+          <input type="radio" class="btn-check" name="trueFalseAnswer" id="answerFalse">
+          <label class="btn btn-outline-primary btn-lg w-100 py-3" for="answerFalse">
+            False
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Answer submission and question navigation -->
+    <div class="text-center mt-4">
+      <button id="nextButton" type="button" class="btn btn-primary btn-lg px-5 py-3 fw-bold">
+        Submit
+      </button>
+    </div>
+
+    <!-- Open the multiplayer chat modal -->
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-primary btn-lg px-5 py-3 fw-bold" data-bs-toggle="modal"
+        data-bs-target="#chatModal">
+        Chat
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Multiplayer chat modal -->
+  <div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="chatModalTitle">Chat</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Scrollable message history -->
+        <div class="modal-body" id="chatMessages" role="log" aria-label="Chat messages" aria-live="polite">
+          <p class="text-body-secondary small">
+            No messages yet.
+          </p>
+        </div>
+
+        <!-- Chat message input and submission -->
+        <div class="modal-footer">
+          <form id="chatForm" class="d-flex gap-2 w-100">
+            <label for="chatInput" class="visually-hidden">Message</label>
+            <input type="text" id="chatInput" class="form-control" placeholder="Type a message..." autocomplete="off"
+              required>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <site-footer></site-footer>
+
+  <!-- Shared application and gameplay scripts -->
+  <script type="module" src="/src/app.js"></script>
+  <script type="module" src="/src/template.js"></script>
+</body>
+
+</html>

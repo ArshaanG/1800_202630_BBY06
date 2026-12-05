@@ -10,9 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Web Components for shared navbar and footer layout -->
-     <script type="module" src="/src/components/site-navbar.js"></script> 
+    <script type="module" src="/src/components/site-navbar.js"></script>
     <script type="module" src="/src/components/site-footer.js"></script>
     <link rel="stylesheet" href="/src/styles/about.css" />
+    <script>
+        //Necessary to avoid dark mode flash
+        if (localStorage.getItem("darkMode") === "true") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
 </head>
 
 <body>
@@ -22,18 +28,16 @@
 
     <!-- our own navbar goes here -->
     <site-navbar></site-navbar>
-    
+
     <!-- Main content goes here -->
- <main class="about-container">
+    <main class="about-container">
 
         <a href="menu.html" class="back-link">
             <i class="bi bi-arrow-left"></i> Back to Menu
         </a>
 
         <section class="about-header">
-            <img src="/Public/images/quizrace.jpeg"
-                 alt="Quiz-Race Logo"
-                 class="about-logo">
+            <img src="/Public/images/quizrace.jpeg" alt="Quiz-Race Logo" class="about-logo">
 
             <h1>About Quiz-Race</h1>
 
@@ -118,13 +122,13 @@
     </main>
     <!-- our own footer goes here -->
     <!-- <site-footer></site-footer> -->
-    
+
     <!---------------------------------------------->
     <!-- Your own JavaScript scripts go here      -->
     <!---------------------------------------------->
 
     <script type="module" src="/src/app.js"></script>
-<script type="module" src="/src/about.js"></script>
+    <script type="module" src="/src/about.js"></script>
 </body>
 
 </html>
